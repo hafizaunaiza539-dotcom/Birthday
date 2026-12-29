@@ -1,0 +1,567 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, My Love</title>
+
+<style>
+
+/* Basic page settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #fff5fb;
+    text-align: center;
+    overflow-x: hidden;
+
+    /* Aesthetic background */
+    background:
+        radial-gradient(circle at 15% 15%, rgba(191, 123, 166, 0.25), transparent 30%),
+        radial-gradient(circle at 85% 30%, rgba(143, 120, 190, 0.25), transparent 32%),
+        radial-gradient(circle at 50% 90%, rgba(125, 75, 110, 0.22), transparent 35%),
+        linear-gradient(135deg, #170f20, #352039, #21172d, #38253d);
+
+    background-attachment: fixed;
+}
+
+/* Soft background stars */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 70% 60%, #f5c6dc 50%, transparent 100%),
+        radial-gradient(1px 1px at 40% 80%, #fff 50%, transparent 100%),
+        radial-gradient(2px 2px at 85% 15%, #fff 50%, transparent 100%),
+        radial-gradient(1px 1px at 10% 70%, #e8b8d4 50%, transparent 100%);
+
+    background-size: 250px 250px;
+    opacity: 0.55;
+}
+
+/* Main container */
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+/* Main heading */
+h1 {
+    font-size: clamp(2rem, 7vw, 4rem);
+    color: #f7c8df;
+    margin: 25px 0;
+    text-shadow: 0 0 20px rgba(240, 168, 205, 0.4);
+    overflow-wrap: anywhere;
+}
+
+h2 {
+    color: #f4c5dc;
+    margin-bottom: 15px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+/* Buttons */
+button {
+    padding: 11px 22px;
+    margin: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 25px;
+    background: linear-gradient(135deg, #d99ab9, #b58bbd);
+    color: #28172d;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #f4c6dd;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 18px rgba(230, 160, 200, 0.25);
+}
+
+/* Main sections */
+.section {
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,0.10),
+        rgba(255,255,255,0.04)
+    );
+
+    border: 1px solid rgba(255, 220, 240, 0.16);
+    border-radius: 15px;
+    padding: 22px;
+    margin: 22px 0;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+    backdrop-filter: blur(10px);
+}
+
+/* Candle */
+.candle {
+    font-size: 60px;
+    margin: 15px;
+    cursor: pointer;
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 25px 0;
+}
+
+/* Letter */
+.letter {
+    min-height: 80px;
+    font-size: 16px;
+    color: #f7dce9;
+    line-height: 1.8;
+}
+
+/* Rectangular cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.card {
+    background: rgba(226, 175, 208, 0.12);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 15px 10px;
+    border-radius: 9px;
+    cursor: pointer;
+    min-height: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    background: rgba(224, 167, 204, 0.25);
+    transform: translateY(-3px);
+}
+
+/* Gift box */
+.gift {
+    font-size: 60px;
+    cursor: pointer;
+    margin: 12px;
+}
+
+/* Birthday memories */
+.memory-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.memory {
+    background: rgba(226, 175, 208, 0.12);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 9px;
+    padding: 16px 10px;
+    min-height: 65px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.memory:hover {
+    background: rgba(224, 167, 204, 0.25);
+    transform: translateY(-3px);
+}
+
+#memoryMessage {
+    color: #f7c8df;
+    margin-top: 15px;
+}
+
+/* Final surprise */
+#surprise {
+    display: none;
+    font-size: 24px;
+    color: #f5c6dc;
+    margin-top: 20px;
+    text-shadow: 0 0 15px rgba(245,198,220,0.5);
+}
+
+/* Tablet responsive design */
+@media (max-width: 768px) {
+
+    .container {
+        width: 94%;
+        padding: 25px 0;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section {
+        padding: 18px;
+    }
+}
+
+/* Mobile responsive design */
+@media (max-width: 480px) {
+
+    h1 {
+        font-size: 32px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+    }
+
+    .card {
+        min-height: 58px;
+        padding: 12px 7px;
+        font-size: 13px;
+    }
+
+    .memory-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .memory {
+        min-height: 55px;
+        padding: 13px;
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 16px;
+        margin: 16px 0;
+    }
+
+    button {
+        font-size: 13px;
+        padding: 10px 16px;
+    }
+
+    .letter {
+        font-size: 14px;
+    }
+
+    .candle,
+    .gift {
+        font-size: 50px;
+    }
+
+    #surprise {
+        font-size: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Birthday heading -->
+    <h1>Happy Birthday, My Love ❤️</h1>
+    <p>A special day for a special person.</p>
+
+    <!-- Navigation buttons -->
+    <nav>
+        <button onclick="showLetter()">Open Letter</button>
+        <button onclick="showReasons()">Reasons</button>
+        <button onclick="showGift()">Your Gift</button>
+    </nav>
+
+    <!-- Birthday candle -->
+    <div class="section">
+        <h2>Make a Birthday Wish!</h2>
+        <div class="candle" onclick="blowCandle()">🕯️</div>
+        <p id="candleMessage">Click the candle to blow it out!</p>
+    </div>
+
+    <!-- Birthday letter -->
+    <div class="section" id="letterSection">
+        <h2>A Little Birthday Letter 💌</h2>
+
+        <p class="letter" id="letterText">
+            Happy Birthday to the most special person in my life. ❤️
+        </p>
+
+        <button onclick="showLetter()">Read Letter</button>
+    </div>
+
+    <!-- Reasons section -->
+    <div class="section" id="reasonsSection">
+        <h2>Why You Are Special ❤️</h2>
+
+        <div class="cards">
+
+            <div class="card" onclick="showReason('Your laugh makes every moment better.')">
+                Your Laugh
+            </div>
+
+            <div class="card" onclick="showReason('Your kindness makes you special.')">
+                Your Kindness
+            </div>
+
+            <div class="card" onclick="showReason('Your calm nature brings peace.')">
+                Your Calm
+            </div>
+
+            <div class="card" onclick="showReason('Your support means so much.')">
+                Your Support
+            </div>
+
+            <div class="card" onclick="showReason('Even your little efforts matter.')">
+                Your Little Efforts
+            </div>
+
+            <div class="card" onclick="showReason('Our little world is full of memories.')">
+                Our Little World
+            </div>
+
+        </div>
+
+        <p id="reasonMessage" style="margin-top:18px;"></p>
+    </div>
+
+    <!-- Gift section -->
+    <div class="section" id="giftSection">
+        <h2>A Little Surprise 🎁</h2>
+
+        <div class="gift" onclick="openGift()">🎁</div>
+
+        <p id="giftMessage">Click the gift to open your surprise!</p>
+    </div>
+
+    <!-- Birthday music -->
+    <div class="section">
+        <h2>Birthday Music 🎵</h2>
+
+        <button onclick="playMusic()">Play Music</button>
+        <button onclick="stopMusic()">Stop Music</button>
+    </div>
+
+    <!-- Birthday memories -->
+    <div class="section" id="memorySection">
+        <h2>Little Birthday Memories ✨</h2>
+        <p>Some moments are too special to forget.</p>
+
+        <div class="memory-cards">
+
+            <div class="memory" onclick="showMemory('Every little moment becomes special with a beautiful memory. ❤️')">
+                💗 Beautiful Moments
+            </div>
+
+            <div class="memory" onclick="showMemory('The best memories are made from the simplest things. 🌸')">
+                🌸 Little Things
+            </div>
+
+            <div class="memory" onclick="showMemory('Some memories always bring a smile. ✨')">
+                ✨ Happy Memories
+            </div>
+
+            <div class="memory" onclick="showMemory('May this new year bring many more beautiful memories. 🎂')">
+                🎂 More Memories
+            </div>
+
+        </div>
+
+        <p id="memoryMessage"></p>
+    </div>
+
+    <!-- Final surprise -->
+    <div class="section">
+        <h2>One Last Surprise ❤️</h2>
+
+        <button onclick="finalSurprise()">Click for Surprise</button>
+
+        <div id="surprise">
+            Happy Birthday! 🎂✨
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+// Birthday candle function
+function blowCandle() {
+
+    document.querySelector(".candle").innerHTML = "💨";
+
+    document.getElementById("candleMessage").innerText =
+        "Your wish is on its way! ✨";
+}
+
+
+// Show birthday letter
+function showLetter() {
+
+    document.getElementById("letterText").innerText =
+        "Happy Birthday to the most special person in my life. ❤️ " +
+        "May your day be full of happiness, beautiful memories and smiles. " +
+        "You deserve all the wonderful things in life. Happy Birthday! 🎂";
+
+    document.getElementById("letterSection").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// Scroll to reasons
+function showReasons() {
+
+    document.getElementById("reasonsSection").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// Display selected reason
+function showReason(message) {
+
+    document.getElementById("reasonMessage").innerText = message;
+}
+
+
+// Open birthday gift
+function openGift() {
+
+    const gifts = [
+        "A Memory Box 🎁",
+        "A Heartfelt Letter 💌",
+        "One Full Day Your Way 🌸",
+        "A Handmade Gift 🎀",
+        "Your Favourite Day ✨"
+    ];
+
+    const randomGift = gifts[Math.floor(Math.random() * gifts.length)];
+
+    document.getElementById("giftMessage").innerText =
+        "Your surprise is: " + randomGift;
+}
+
+
+// Scroll to gift
+function showGift() {
+
+    document.getElementById("giftSection").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+
+// Birthday music
+let audioContext;
+let musicTimer;
+
+function playMusic() {
+
+    stopMusic();
+
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+    const notes = [
+        262, 262, 294, 262, 349, 330,
+        262, 262, 294, 262, 392, 349
+    ];
+
+    let noteIndex = 0;
+
+    musicTimer = setInterval(function() {
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.frequency.value = notes[noteIndex];
+        oscillator.type = "sine";
+
+        gain.gain.setValueAtTime(0.15, audioContext.currentTime);
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + 0.3
+        );
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.3);
+
+        noteIndex = (noteIndex + 1) % notes.length;
+
+    }, 400);
+}
+
+
+// Stop birthday music
+function stopMusic() {
+
+    if (musicTimer) {
+        clearInterval(musicTimer);
+        musicTimer = null;
+    }
+
+    if (audioContext) {
+        audioContext.close();
+        audioContext = null;
+    }
+}
+
+
+// Show birthday memory
+function showMemory(message) {
+
+    document.getElementById("memoryMessage").innerText = message;
+}
+
+
+// Final surprise
+function finalSurprise() {
+
+    document.getElementById("surprise").style.display = "block";
+
+}
+
+</script>
+
+</body>
+</html>
